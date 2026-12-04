@@ -1,0 +1,66 @@
+/* style.css: Mute Key design system, high contrast, one layout at every width. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10131f; color: #f4f6ff; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+#app { max-width: 1280px; margin: 0 auto; padding: 14px 18px 20px; }
+#topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+#logo { font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #ffd23f; }
+#tagline { display: block; font-size: 14px; color: #c9d2f2; font-weight: 600; }
+#hud { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { background: #1c2138; border: 2px solid #3a4270; border-radius: 12px; padding: 6px 14px; min-width: 92px; text-align: center; }
+.stat-label { display: block; font-size: 11px; letter-spacing: 2px; color: #aeb9e8; font-weight: 800; }
+.stat-value { display: block; font-size: 26px; font-weight: 900; color: #ffffff; line-height: 1.1; }
+#hud-time.low { color: #ff6b6b; }
+#timerbar { height: 12px; background: #232946; border-radius: 99px; margin: 12px 0 14px; overflow: hidden; border: 1px solid #3a4270; }
+#timerfill { height: 100%; width: 100%; background: linear-gradient(90deg, #2ee6a8, #ffd23f); transition: width 0.25s linear; }
+#layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+@media (max-width: 860px) { #layout { grid-template-columns: 1fr; } }
+#play, #howto, #found-box { background: #171b2e; border: 2px solid #2e3560; border-radius: 16px; padding: 16px; }
+#twist-banner { background: #ffd23f; color: #141414; font-weight: 800; font-size: 16px; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+#tray-label, #rack-label { font-size: 13px; letter-spacing: 2px; font-weight: 900; color: #aeb9e8; margin: 10px 0 8px; }
+#tray-hint { letter-spacing: 0; font-weight: 600; color: #8f9bd1; font-size: 13px; }
+#silent-note { letter-spacing: 0; color: #ffd23f; font-size: 14px; }
+#tray { min-height: 76px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: #0d1020; border: 2px dashed #3a4270; border-radius: 12px; padding: 10px; }
+.tray-tile { width: 56px; height: 62px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; background: #2ee6a8; color: #0b1f16; border: 3px solid #0b1f16; position: relative; }
+.tray-tile.silent-used { background: #ffd23f; }
+.tray-tile .val { position: absolute; right: 5px; bottom: 3px; font-size: 12px; font-weight: 800; }
+.tray-empty { color: #8f9bd1; font-size: 17px; font-weight: 600; }
+#feedback { min-height: 34px; font-size: 19px; font-weight: 800; margin: 12px 0 4px; color: #ffffff; }
+#feedback.good { color: #2ee6a8; }
+#feedback.bad { color: #ff8a8a; }
+#rack { display: flex; gap: 10px; flex-wrap: wrap; }
+.rack-tile { width: 72px; height: 82px; border-radius: 12px; font-size: 36px; font-weight: 900; cursor: pointer; background: #f4f6ff; color: #141830; border: 3px solid #141830; position: relative; }
+.rack-tile:hover { transform: translateY(-2px); }
+.rack-tile .val { position: absolute; right: 6px; bottom: 4px; font-size: 13px; font-weight: 800; color: #3a4270; }
+.rack-tile.silent { background: #ffd23f; color: #141414; }
+.rack-tile.silent::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 5px; background: #d92b2b; transform: rotate(-18deg); border-radius: 3px; }
+.rack-tile .mute-tag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #d92b2b; color: #fff; font-size: 10px; letter-spacing: 1px; padding: 2px 7px; border-radius: 99px; font-weight: 900; }
+.rack-tile.hint-glow { outline: 4px solid #2ee6a8; }
+#controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+button { font-size: 16px; font-weight: 800; padding: 11px 16px; border-radius: 10px; border: 2px solid #3a4270; background: #232946; color: #f4f6ff; cursor: pointer; }
+button:hover { background: #2e3560; }
+button.primary { background: #2ee6a8; color: #0b1f16; border-color: #0b1f16; font-size: 18px; }
+button.big { font-size: 22px; padding: 14px 28px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+#keys-help { margin-top: 10px; color: #aeb9e8; font-size: 14px; font-weight: 600; }
+#side { display: flex; flex-direction: column; gap: 18px; }
+#howto h2, #found-box h2 { margin: 0 0 10px; font-size: 21px; color: #ffd23f; }
+#howto ol { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+#dict-line { margin-top: 10px; font-size: 14px; color: #aeb9e8; font-weight: 700; }
+#found { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; max-height: 260px; overflow: auto; }
+#found li { background: #232946; border: 1px solid #3a4270; border-radius: 99px; padding: 5px 11px; font-weight: 800; font-size: 15px; }
+#found li b { color: #2ee6a8; }
+#best-line { margin-top: 12px; font-size: 16px; font-weight: 700; }
+#best-word { color: #ffd23f; }
+#overlay { position: fixed; inset: 0; background: rgba(8,10,20,0.82); display: flex; align-items: center; justify-content: center; z-index: 10; }
+#overlay[hidden] { display: none; }
+#overlay-card { background: #171b2e; border: 3px solid #ffd23f; border-radius: 18px; padding: 28px 34px; text-align: center; max-width: 560px; width: 92%; }
+#overlay-title { font-size: 40px; margin: 0 0 14px; color: #ffd23f; }
+#overlay-stats { font-size: 19px; line-height: 1.7; margin-bottom: 18px; }
+#overlay-stats b { color: #2ee6a8; font-size: 24px; }
+#overlay-keys { margin-top: 10px; color: #aeb9e8; font-weight: 600; }
+#pause-note { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #ffd23f; color: #141414; font-weight: 900; padding: 10px 18px; border-radius: 99px; z-index: 11; font-size: 16px; }
+#pause-note[hidden] { display: none; }
+.shake { animation: shake 0.3s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.pop { animation: pop 0.25s; }
+@keyframes pop { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
